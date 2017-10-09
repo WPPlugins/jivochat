@@ -5,7 +5,7 @@
             <img src="<?php echo JIVO_PLUGIN_URL; ?>img/<?php _e('logo.png','jivosite');?>" />
         </a>
     </h1>
-    <b style="color:red;"><?php echo $error; ?></b>
+    <b><?php echo $error; ?></b>
         <div class="gray_form">
 			<?php _e('Unfortunately, your server configuration does not allow the plugin to connect to JivoChat servers to create account. Please, go to <a target="_blank" href="https://admin.jivosite.com/autoreg?lang=en">https://admin.jivosite.com/autoreg?lang=en</a> and sign up. During the signup process you will be offered to download another Wordpress module that does not require to communicate over the network','jivosite'); ?>
         </div>
