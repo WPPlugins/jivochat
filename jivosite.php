@@ -4,8 +4,8 @@
  * Author: JivoChat
  * Author URI: www.jivochat.com
  * Plugin URI: http://jivochat.com/
- * Description: With JivoChat you can chat with visitors on your website to increase conversion and sales 
- * Version: 1.2
+ * Description: With JivoChat you can chat with visitors on your website to increase conversion and sales
+ * Version: 1.3.1
  *
  * Text Domain:   jivosite
  * Domain Path:   /
@@ -17,9 +17,9 @@ if (!defined('ABSPATH')) die("go away!");
 load_plugin_textdomain('jivosite', false, PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
 $lang = get_bloginfo("language");
 if ($lang=="ru_RU") {
-	$jivo_addr = 'http://www.jivosite.ru';
+    $jivo_addr = 'http://www.jivosite.ru';
 } else {
-	$jivo_addr = 'https://www.jivochat.com';
+    $jivo_addr = 'https://www.jivochat.com';
 }
 
 define ("JIVO_LANG", substr($lang,0,2));
@@ -154,9 +154,9 @@ class jivosite {
             if(!$query['agent_id']){
                 $query['agent_id'] = 0;
             }
-			$query['lang'] = JIVO_LANG;
+            $query['lang'] = JIVO_LANG;
             $content = http_build_query($query);
-			
+
             if(ini_get('allow_url_fopen')){
                 $useCurl = false;
             }elseif(!extension_loaded('curl')) {
@@ -197,7 +197,7 @@ class jivosite {
                             )
                         )
                     );
-}
+                }
                 if ($responce) {
                     if(strstr($responce,'Error')){
                         return array("error"=>$responce);
@@ -236,25 +236,25 @@ class jivosite {
         $widget_id = $this->widget_id;
         if (is_array($result)&&isset($result['error'])) {
             $error = $result['error'];
-        }		
-		
-            if (ini_get('allow_url_fopen')) {
-                $requirementsOk = true;
-            } elseif(!extension_loaded('curl')) {
-                if (!dl('curl.so')) {
-                    $requirementsOk = false;
-                } else {
-                    $requirementsOk = true;
-                }
+        }
+
+        if (ini_get('allow_url_fopen')) {
+            $requirementsOk = true;
+        } elseif(!extension_loaded('curl')) {
+            if (!dl('curl.so')) {
+                $requirementsOk = false;
             } else {
                 $requirementsOk = true;
             }
+        } else {
+            $requirementsOk = true;
+        }
 
-            if ($requirementsOk) {
-                require_once "templates/page.php";
-            }else{
-                require_once "templates/error.php";
-            }
+        if ($requirementsOk) {
+            require_once "templates/page.php";
+        }else{
+            require_once "templates/error.php";
+        }
     }
 
     public function append($widget_id = false){

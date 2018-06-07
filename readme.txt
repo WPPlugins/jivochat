@@ -4,7 +4,7 @@ Donate link: http://jivochat.com/
 Tags: jivochat, jivo, chat, livechat, chat for website, chat online, chat software, click desk, clickdesk, contact plugin, contact us, customer support, free chat, IM Chat, live chat, live chat services, live chat software, live chatting, live help, live support, live web chat, livechat, online chat, online support, php live chat, snapengage, support software, wordpress chat, wordpress live chat, wordpress live chat plugin, живосайт, живой сайт, дживосайт, jivosite, zendesk, zopim, zopim live chat, zendesk chat, tawk, tawkto, tawk.to, chatra, чатра, pure chat, pureсhat, smartsupp, smart supp, happyfox, happy fox, siteheart, site heart, chatnox, liveagent, live agent, slack, subiz, casengo, chatpirate, tagove, wp live chat support, wise chat, wisechat, wise, chatbro, chat bro, iflychat, tidio, flyzoo, yith, livetex, webisonline, redhelper, red helper, mylivechat, my live chat, live chat inc, livechatinc, olark, userlike, user like, zoho, zoho chat, livezilla, intercom, chatrify, onicon, callbackhunter, callback, callback widget, venyoo, comagic, talk-me, talkme, NetroxSC, boldchat, velaro, bitrix24, bitrix
 Requires at least: 3.0.1
 Tested up to: 4.9.6
-Stable tag: 1.2
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,7 +30,7 @@ More than **180k** websites around the world help over **2 million** customers p
 
 = KICK-ASS FEATURES! =
 
-* **Visitor Monitoring & Triggers:** Track your visitors in real time anледняя версиd proactively initiate chat with them upon conditions you’ve set.
+* **Visitor Monitoring & Triggers:** Track your visitors in real time and proactively initiate chat with them upon conditions you’ve set.
 * **Instant calls feature for visitors:** Make your visitors can request call from you via our widget and you will be in a call with them less than 27 seconds!
 * **Connect your Facebook Page, Viber and Telegram accounts:** Offer 360 degrees support to your customers, be reachable from popular chat apps.
 * **Automatic Translator:** Forget the language barriers, Jivo will translate chat in both directions instantly and fluently.
@@ -71,6 +71,9 @@ You can choose to install the desktop app, or you can install our JivoChat app o
 2. You can use the desktop, mobile or browser-based agent application
 
 == Changelog ==
+
+= 1.3.1 =
+* Fixes, up to work with WordPress 4.9.6
 
 = 1.2 =
 * Fixes, up to work with WordPress 4.7.5
