@@ -3,48 +3,45 @@ Contributors: JivoChat
 Donate link: http://jivochat.com/
 Tags: jivochat, jivo, chat, livechat, chat for website, chat online, chat software, click desk, clickdesk, contact plugin, contact us, customer support, free chat, IM Chat, live chat, live chat services, live chat software, live chatting, live help, live support, live web chat, livechat, online chat, online support, php live chat, snapengage, support software, wordpress chat, wordpress live chat, wordpress live chat plugin, живосайт, живой сайт, дживосайт, jivosite, zendesk, zopim, zopim live chat, zendesk chat, tawk, tawkto, tawk.to, chatra, чатра, pure chat, pureсhat, smartsupp, smart supp, happyfox, happy fox, siteheart, site heart, chatnox, liveagent, live agent, slack, subiz, casengo, chatpirate, tagove, wp live chat support, wise chat, wisechat, wise, chatbro, chat bro, iflychat, tidio, flyzoo, yith, livetex, webisonline, redhelper, red helper, mylivechat, my live chat, live chat inc, livechatinc, olark, userlike, user like, zoho, zoho chat, livezilla, intercom, chatrify, onicon, callbackhunter, callback, callback widget, venyoo, comagic, talk-me, talkme, NetroxSC, boldchat, velaro, bitrix24, bitrix
 Requires at least: 3.0.1
-Tested up to: 4.7.3
-Stable tag: 1.1
+Tested up to: 4.9.6
+Stable tag: 1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Perfectly designed for you to chat with your visitors in real time on your Website, Facebook, Viber or Telegram and increase your online sales. 100% FREE!
 
-== Description ==
+== Live Chat for your eCommerce ==
 
-[JivoChat](https://www.jivochat.com) is the best communication app for online business owners to chat with their website visitors to increase customer retention and sales. Yes! It's free, no kidding.
+Jivo is much more than just a regular Live Chat, it's the most powerful communication application for online business owners. It is beautiful, easy to use and powerful. With its responsive design, it works perfectly for desktop, tablet and smartphone. You won't lose any sales opportunity ever again, stop wasting your website traffic, turn your website visitors into paying customers now!
 
-JivoChat is much more than just a Live Chat, it's the most powerful communication tool for you to use for your online business. Your customers aren't only browsing your website for more info, they are constantly checking your Facebook profile, your Viber/Telegram/Whatsapp accounts, etc. You must be completely ready to provide great Customer Service wherever they are. No worries though, WE GOT YOUR BACK!
+More than **180k** websites around the world help over **2 million** customers per month with our chat app. We care about our users, and we offer **24/7 support** on our website [JivoChat.com](https://www.jivochat.com). We are confident about increasing your sales, try us for 14 days and see it yourself!
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/YUzy6tr0Mak" frameborder="0" allowfullscreen></iframe>
-
-
-= Kick-Ass Features =
-
-* **Easy installation:** It takes 30 seconds to install the chat and start interacting with your visitors. The chat widget is fully customizable to match your website's personal style. You'll look great, I'm sure of it!
-* **Be available all the time:** You can take chats anywhere, anytime using the desktop app for Mac/Windows, Mobile app for iOS and Android or using the Browser Chat Application.
-* **Increase your Sales:** Our proactive invitation feature makes it much more easy to increase the number of chats and also the number of sales. The chat widget will pop up and say whatever you wanna say. Just a tip: Offering a little discount works flawlessly.
- 
+<iframe width="640" height="360" src="https://www.youtube.com/embed/YUzy6tr0Mak" frameborder="0" gesture="media" allowfullscreen></iframe>
 
 
-= Ok, so... Why JivoChat instead of any other Live Chat tool out there? =
+= WHY JIVOCHAT? =
 
-* **More than 165k websites** help over 1.5 million customers per month with our Chat app
-* Extremely easy to use, beautiful design with amazing and powerfull features
-* Easy to monitor your customers and get all of their information
-* **24/7 chat support** on our website, check [JivoChat.com](https://www.jivochat.com) 
-* Not only a Live Chat, a complete communication tool
- 
- 
- 
-= For Geeks Only =
-* Messages are delivered instantaneously over websockets, with fallback to HTTPS available
-* 100% reliability, with a scalable and fault-tolerant geographically-distributed backend on Amazon
-* Desktop agent app (works on Win/Mac), browser-based app and mobile app available
-* All chats have SSL Encryption for much more privacy
+* Install our live chat app and start using it in a minute. Easy to use and effective - just click, install, talk and sell more!
+* Double your website's sales by talking to your visitors in real time, anytime, anywhere via our Android, iOS, Mac or Windows apps.
+* See everyone who is visiting your website, get their detailed visitor info and proactively contact them on Live Chat
+* Connect your Facebook Page, Viber and Telegram accounts, and receive all the incoming messages from these channels into your Jivo app.
+* Offer calls to your clients - with Jivo’s Callback feature, your clients can directly call you from the live chat widget on your website.
 
-Questions? Just reach out to us through our live chat at [www.JivoChat.com](https://www.jivochat.com) or send an email to [support@jivochat.com](mailto:support@jivochat.com). Once you've found your answers, download the JivoChat plugin today and start turning your website traffic into cash. Your free account will be created upon installation!
- 
+
+= KICK-ASS FEATURES! =
+
+* **Visitor Monitoring & Triggers:** Track your visitors in real time anледняя версиd proactively initiate chat with them upon conditions you’ve set.
+* **Instant calls feature for visitors:** Make your visitors can request call from you via our widget and you will be in a call with them less than 27 seconds!
+* **Connect your Facebook Page, Viber and Telegram accounts:** Offer 360 degrees support to your customers, be reachable from popular chat apps.
+* **Automatic Translator:** Forget the language barriers, Jivo will translate chat in both directions instantly and fluently.
+* **Quick Phrases & Canned Responses:**  Create pre-written messages and send them by using hotkeys, get suggestions due to messages you’ve sent before
+* **Pointer:** Highlight specific items on your website for your visitors
+* **Typing Insight:** See the messages that visitors type in real-time before they hit send
+* **CRM Integrations, API, Webhooks and Mobile SDK:** Connect each tool to our system and build an amazing support system
+* **Not Slowing Down Your Site:** Don’t worry about your loading time, Jivo scripts are loaded asynchronously
+
+For a full list of features, please visit [JivoChat.com](https://www.jivochat.com)
+
 
 == Installation ==
 
@@ -70,13 +67,13 @@ You can choose to install the desktop app, or you can install our JivoChat app o
 
 == Screenshots ==
 
-1. The JivoChat widget
-2. JivoChat's Agent App
-3. Quick Phrases Helper
-4. Real-time Visitor Monitor
-5. Mobile Agent App
+1. The chat window is fully customizable
+2. You can use the desktop, mobile or browser-based agent application
 
 == Changelog ==
+
+= 1.2 =
+* Fixes, up to work with WordPress 4.7.5
 
 = 1.1 =
 * Agent app url changed

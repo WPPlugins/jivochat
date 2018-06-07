@@ -5,7 +5,7 @@
  * Author URI: www.jivochat.com
  * Plugin URI: http://jivochat.com/
  * Description: With JivoChat you can chat with visitors on your website to increase conversion and sales 
- * Version: 1.1
+ * Version: 1.2
  *
  * Text Domain:   jivosite
  * Domain Path:   /
@@ -14,7 +14,7 @@
 
 if (!defined('ABSPATH')) die("go away!");
 
-load_plugin_textdomain('jivosite', PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
+load_plugin_textdomain('jivosite', false, PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
 $lang = get_bloginfo("language");
 if ($lang=="ru_RU") {
 	$jivo_addr = 'http://www.jivosite.ru';
@@ -36,8 +36,8 @@ register_deactivation_hook(__FILE__, 'jivositeDelete');
 
 //add plugin to options menu
 function catalog_admin_menu(){
-    load_plugin_textdomain('jivosite', PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
-    add_menu_page(__('JivoChat','jivosite'), __('JivoChat','jivosite'), 8, basename(__FILE__), 'jivositePreferences',JIVO_IMG_URL."icon.png");
+    load_plugin_textdomain('jivosite', false, PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
+    add_menu_page(__('JivoChat','jivosite'), __('JivoChat','jivosite'), 'manage_options', basename(__FILE__), 'jivositePreferences',JIVO_IMG_URL."icon.png");
 }
 add_action('admin_menu', 'catalog_admin_menu');
 
@@ -75,7 +75,7 @@ function jivositePreferences(){
     if(isset($_POST["widget_id"]))
         jivosite::getInstance()->save();
 
-    load_plugin_textdomain('jivosite', PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
+    load_plugin_textdomain('jivosite', false, PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
 
     wp_register_style('jivosite_style', plugins_url('jivosite.css', __FILE__));
     wp_enqueue_style('jivosite_style');
@@ -157,17 +157,17 @@ class jivosite {
 			$query['lang'] = JIVO_LANG;
             $content = http_build_query($query);
 			
-			if(ini_get('allow_url_fopen')){
-				$useCurl = false;
-			}elseif(!extension_loaded('curl')) {
-				if (!dl('curl.so')) {
-					$useCurl = false;
-				} else {
-					$useCurl = true;
-				}
-			} else {
-				$useCurl = true;
-			}
+            if(ini_get('allow_url_fopen')){
+                $useCurl = false;
+            }elseif(!extension_loaded('curl')) {
+                if (!dl('curl.so')) {
+                    $useCurl = false;
+                } else {
+                    $useCurl = true;
+                }
+            } else {
+                $useCurl = true;
+            }
             // отправляем запрос
             try{
                 $path = JIVO_INTEGRATION_URL."/install";
@@ -238,23 +238,23 @@ class jivosite {
             $error = $result['error'];
         }		
 		
-		if (ini_get('allow_url_fopen')) {
-			$requirementsOk = true;
-		} elseif(!extension_loaded('curl')) {
-			if (!dl('curl.so')) {
-				$requirementsOk = false;
-			} else {
-				$requirementsOk = true;
-			}
-		} else {
-			$requirementsOk = true;
-		}
-		
-		if ($requirementsOk) {
-			require_once "templates/page.php";
-		}else{
-			require_once "templates/error.php";
-		}
+            if (ini_get('allow_url_fopen')) {
+                $requirementsOk = true;
+            } elseif(!extension_loaded('curl')) {
+                if (!dl('curl.so')) {
+                    $requirementsOk = false;
+                } else {
+                    $requirementsOk = true;
+                }
+            } else {
+                $requirementsOk = true;
+            }
+
+            if ($requirementsOk) {
+                require_once "templates/page.php";
+            }else{
+                require_once "templates/error.php";
+            }
     }
 
     public function append($widget_id = false){

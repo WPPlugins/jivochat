@@ -5,7 +5,7 @@
             <img src="<?php echo JIVO_PLUGIN_URL; ?>img/<?php _e('logo.png','jivosite');?>" />
         </a>
     </h1>
-    <b><?php echo $error; ?></b>
+    <b style="color:red;"><?php echo $error; ?></b>
     <?php if(!$this->widget_id){ ?>
         <p style="margin-bottom: 0px;"><?php _e('To install JivoChat, please create a new account, or use your existing one','jivosite'); ?></p>
         <p class="gray" style="margin-top: 0px;"><?php echo str_replace('%JIVO_URL%',JIVO_URL,__('If you need help, please chat with us on <a href="%JIVO_URL%">jivochat.com</a> or use <a href="%JIVO_URL%/support">our forum</a>','jivosite')); ?></p>
@@ -19,7 +19,7 @@
                                 <label for="email"><?php _e('Your Email (login name)','jivosite'); ?></label>
                             </th>
                             <td class="input">
-                                <input id="email" class="regular-text" type="text" value="" name="email">
+                                <input id="email" class="regular-text" type="text" value="" name="email" required>
                             </td>
                             <td class="gray"><div><?php _e('Please specify the email you will use to login to the agent’s app and admin panel. If you already have a JivoChat account, please enter the email address you use for it here.','jivosite'); ?></div></td>
                         </tr>
@@ -28,7 +28,7 @@
                                 <label for="userPassword"><?php _e('JivoChat Password','jivosite'); ?></label>
                             </th>
                             <td class="input">
-                                <input id="userPassword" class="regular-text" type="password" value="" name="userPassword">
+                                <input id="userPassword" class="regular-text" type="password" value="" name="userPassword" required>
                             </td>
                             <td class="gray"><div><?php _e('Please create a new JivoChat account password. If you already have an account, please enter the password for it here.','jivosite'); ?></div></td>
                         </tr>
@@ -37,7 +37,7 @@
                                 <label for="userDisplayName"><?php _e('Agent Name','jivosite'); ?></label>
                             </th>
                             <td class="input">
-                                <input id="userDisplayName" class="regular-text" type="text" value="" name="userDisplayName">
+                                <input id="userDisplayName" class="regular-text" type="text" value="" name="userDisplayName" required>
                             </td>
                             <td class="gray"><div><?php _e('The agent name that will be displayed to website visitors in the JivoChat chat window.','jivosite'); ?></div></td>
                         </tr>
