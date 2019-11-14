@@ -5,7 +5,7 @@
  * Author URI: www.jivochat.com
  * Plugin URI: http://jivochat.com/
  * Description: With JivoChat you can chat with visitors on your website to increase conversion and sales
- * Version: 1.3.1
+ * Version: 1.3.2
  *
  * Text Domain:   jivosite
  * Domain Path:   /
@@ -16,10 +16,12 @@ if (!defined('ABSPATH')) die("go away!");
 
 load_plugin_textdomain('jivosite', false, PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
 $lang = get_bloginfo("language");
-if ($lang=="ru_RU") {
+if ($lang=="ru-RU") {
     $jivo_addr = 'http://www.jivosite.ru';
+    define ("JIVO_PRICELIST", 1105);
 } else {
     $jivo_addr = 'https://www.jivochat.com';
+    define ("JIVO_PRICELIST", 104);
 }
 
 define ("JIVO_LANG", substr($lang,0,2));
@@ -149,6 +151,7 @@ class jivosite {
             $query = $_POST;
             $query['siteUrl'] = get_site_url();
             $query['partnerId'] = "wordpress";
+            $query['pricelist_id'] = JIVO_PRICELIST;
             $authToken = md5(time().get_site_url());
             $query['authToken'] = $authToken;
             if(!$query['agent_id']){
