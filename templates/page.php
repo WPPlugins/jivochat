@@ -58,7 +58,7 @@
             <a class="button button-primary" href="http://<?php _e('www.jivochat.com','jivosite'); ?>/apps" target="_blank"><?php _e('Install Agent’s App','jivosite'); ?></a>
             <h3>2. <?php _e('Customize Settings and add Agents in the App','jivosite'); ?></h3>
             <p><?php _e('Please login to the app to add more agents’ accounts, customize the chat window settings and set up proactive invitations to get the most from your new live chat!','jivosite'); ?></p>
-            <a  class="button button-primary"  href='<?php if($this->token){ echo JIVO_INTEGRATION_URL.'/login?token='.$this->token.(JIVO_LANG!='ru'?"&lang=".JIVO_LANG:''); }else{echo 'https://app.jivosite.com';} ?>' target="_blank"><?php _e('Open web version of the app','jivosite'); ?></a>
+            <a  class="button button-primary"  href='<?php if($this->token){ echo JIVO_INTEGRATION_URL.'/login?partnerId=wordpress&token='.$this->token.(JIVO_LANG!='ru'?"&lang=".JIVO_LANG:''); }else{echo 'https://app.jivosite.com';} ?>' target="_blank"><?php _e('Open web version of the app','jivosite'); ?></a>
             <p><a href="?<?php echo http_build_query($_GET) ?>&mode=reset"><?php _e('Reset account info','jivosite'); ?></a></p>
         </div>
         <p class="gray"><?php echo str_replace('%JIVO_URL%',JIVO_URL,__('If you need help, please chat with us on <a href="%JIVO_URL%">our website</a>','jivosite')); ?></p>

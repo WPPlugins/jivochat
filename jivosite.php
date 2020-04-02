@@ -5,7 +5,7 @@
  * Author URI: www.jivochat.com
  * Plugin URI: http://jivochat.com/
  * Description: Perfectly designed for you to chat with your visitors in real time on your Website, Facebook, Viber or Telegram and increase your online sales. 
- * Version: 1.3.3
+ * Version: 1.3.4
  *
  * Text Domain:   jivosite
  * Domain Path:   /
