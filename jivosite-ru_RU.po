@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: JivoChat v1.2\n"
+"Project-Id-Version: JivoChat v1.3\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2014-09-04 09:54+0400\n"
 "PO-Revision-Date: 2014-09-26 05:49:22+0000\n"
@@ -42,8 +42,8 @@ msgstr "Чтобы установить JivoSite, зарегистрируйте
 #: templates/page.php:105
 #, php-format
 #@ jivosite
-msgid "If you need help, please chat with us on <a href=\"%JIVO_URL%\">jivochat.com</a> or use <a href=\"%JIVO_URL%/support\">our forum</a>"
-msgstr "Если вам нужна помощь – напишите нам на info@jivosite.ru или задайте вопрос на <a href=\"%JIVO_URL%/support\">форуме</a>"
+msgid "If you need help, please chat with us on <a href=\"%JIVO_URL%\">our website</a></a>"
+msgstr "Если вам нужна помощь – напишите нам на info@jivosite.ru или задайте вопрос в чате на <a href=\"%JIVO_URL%\">сайте</a>"
 
 #: templates/page.php:19
 #@ jivosite
@@ -82,8 +82,8 @@ msgstr "Установить онлайн-консультант JivoSite"
 
 #: templates/page.php:54
 #@ jivosite
-msgid "Congratulations! You have successfully installed JivoChat on your website. Now you need to install the agent’s app on your computer and customize the chat window in the admin panel."
-msgstr "Поздравляем, вы успешно установили онлайн-консультант на свой сайт! Теперь необходимо установить приложение оператора и задать настройки в личном кабинете JivoSite."
+msgid "Congratulations! You have successfully installed JivoChat on your website. Now you need to install the agent’s app on your computer and customize the chat window in the app."
+msgstr "Поздравляем, вы успешно установили онлайн-консультант на свой сайт! Теперь необходимо установить приложение оператора, в котором можно сделать все настройки."
 
 #: templates/page.php:57
 #@ jivosite
@@ -92,18 +92,18 @@ msgstr "Установите приложение оператора"
 
 #: templates/page.php:100
 #@ jivosite
-msgid "Customize Settings and add Agents in the Admin Panel"
-msgstr "Задайте настройки и добавьте операторов в личном кабинете"
+msgid "Customize Settings and add Agents in the App"
+msgstr "Задайте настройки и добавьте операторов в приложении"
 
 #: templates/page.php:101
 #@ jivosite
-msgid "After you have installed the agent’s app, please login to the admin panel to add more agents’ accounts, customize the chat window settings and set up proactive invitations to get the most from your new live chat!"
-msgstr "После завершения установки приложения вы можете перейти в личный кабинет JivoSite, чтобы добавить аккаунты пользователей, настроить дизайн виджета и задать параметры активных приглашений."
+msgid "After you have installed the agent’s app, please login in it to add more agents’ accounts, customize the chat window settings and set up proactive invitations to get the most from your new live chat!"
+msgstr "После завершения установки приложения вы можете авторизоваться в нем, чтобы добавить аккаунты пользователей, настроить дизайн виджета и задать параметры активных приглашений."
 
 #: templates/page.php:102
 #@ jivosite
-msgid "Go to JivoChat Admin Panel"
-msgstr "Перейти в личный кабинет JivoSite"
+msgid "Go to JivoChat App"
+msgstr "Перейти в приложение"
 
 #: templates/page.php:103
 #@ jivosite
@@ -142,6 +142,6 @@ msgstr "logo_ru.png"
 
 #: templates/error.php:10
 #@ jivosite
-msgid "Unfortunately, your server configuration does not allow the plugin to connect to JivoChat servers to create account. Please, go to <a target=\"_blank\" href=\"https://admin.jivosite.com/autoreg?lang=en\">https://admin.jivosite.com/autoreg?lang=en</a> and sign up. During the signup process you will be offered to download another Wordpress module that does not require to communicate over the network"
-msgstr "К сожалению, конфигурация вашего сервера не позволяет подключиться к серверу JivoSite, чтобы создать аккаунт. Пожалуйста, перейдите на адрес <a target=\"_blank\" href=\"https://admin.jivosite.com/autoreg\">https://admin.jivosite.com/autoreg</a>, зарегистрируйтесь, и при регистрации вам будет предложено загрузить другой модуль для Wordpress, который работает без необходимости обращения к внешнему сервису"
+msgid "Unfortunately, your server configuration does not allow the plugin to connect to JivoChat servers to create account. Please, go to <a target=\"_blank\" href=\"https://app.jivosite.com/autoreg?lang=en\">https://app.jivosite.com/autoreg?lang=en</a> and sign up. During the signup process you will be offered to download another Wordpress module that does not require to communicate over the network"
+msgstr "К сожалению, конфигурация вашего сервера не позволяет подключиться к серверу JivoSite, чтобы создать аккаунт. Пожалуйста, перейдите на адрес <a target=\"_blank\" href=\"https://app.jivosite.com/autoreg\">https://app.jivosite.com/autoreg</a>, зарегистрируйтесь, и при регистрации вам будет предложено загрузить другой модуль для Wordpress, который работает без необходимости обращения к внешнему сервису"
 

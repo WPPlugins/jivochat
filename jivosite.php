@@ -4,8 +4,8 @@
  * Author: JivoChat
  * Author URI: www.jivochat.com
  * Plugin URI: http://jivochat.com/
- * Description: With JivoChat you can chat with visitors on your website to increase conversion and sales
- * Version: 1.3.2
+ * Description: Perfectly designed for you to chat with your visitors in real time on your Website, Facebook, Viber or Telegram and increase your online sales. 
+ * Version: 1.3.3
  *
  * Text Domain:   jivosite
  * Domain Path:   /
@@ -16,20 +16,44 @@ if (!defined('ABSPATH')) die("go away!");
 
 load_plugin_textdomain('jivosite', false, PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
 $lang = get_bloginfo("language");
-if ($lang=="ru-RU") {
-    $jivo_addr = 'http://www.jivosite.ru';
-    define ("JIVO_PRICELIST", 1105);
-} else {
-    $jivo_addr = 'https://www.jivochat.com';
-    define ("JIVO_PRICELIST", 104);
+
+$siteUrl = get_site_url();
+$paths = explode('.', $siteUrl);
+$domain = end($paths);
+$domain = str_replace('/', '', $domain);
+
+$jivo_addr = 'https://www.jivochat.com';
+$priceList = 104;
+
+switch ($domain) {
+    case 'br':
+        $priceList = 114;
+        break;
+
+    case 'fr':
+    case 'nl':
+    case 'de':
+        $priceList = 121;
+        break;
+
+    case 'ng':
+        $priceList = 25;
+        break;
+
+    default:
+        if ($lang=="ru-RU") {
+            $jivo_addr = 'http://www.jivosite.ru';
+            $priceList = 1105;
+        }
 }
+define ("JIVO_PRICELIST", $priceList);
 
 define ("JIVO_LANG", substr($lang,0,2));
 
-define("JIVOSITE_URL","https://admin.jivosite.com");
+define("JIVOSITE_URL","https://api.jivosite.com");
 define("JIVOSITE_WIDGET_URL","code.jivosite.com");
 define("JIVO_URL",$jivo_addr);
-define("JIVO_INTEGRATION_URL",JIVOSITE_URL."/integration");
+define("JIVO_INTEGRATION_URL",JIVOSITE_URL."/web/integration");
 define("JIVO_PLUGIN_URL",plugin_dir_url(__FILE__));
 define("JIVO_IMG_URL",plugin_dir_url(__FILE__)."/img/");
 // //register hooks for plugin
