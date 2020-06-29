@@ -5,7 +5,7 @@
  * Author URI: www.jivochat.com
  * Plugin URI: https://jivochat.com/
  * Description: Omnichannel Live Chat and Help Desk plugin, optimized for Wordpress. Free, fast, easy to install and to use. Turn your visitors into happy customers!
- * Version: 1.3.5
+ * Version: 1.3.5.1
  *
  * Text Domain: jivochat
  */
