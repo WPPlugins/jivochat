@@ -3,252 +3,153 @@
  * Plugin Name: JivoChat
  * Author: JivoChat
  * Author URI: www.jivochat.com
- * Plugin URI: http://jivochat.com/
- * Description: Perfectly designed for you to chat with your visitors in real time on your Website, Facebook, Viber or Telegram and increase your online sales. 
- * Version: 1.3.4
+ * Plugin URI: https://jivochat.com/
+ * Description: Omnichannel Live Chat and Help Desk plugin, optimized for Wordpress. Free, fast, easy to install and to use. Turn your visitors into happy customers!
+ * Version: 1.3.5
  *
- * Text Domain:   jivosite
- * Domain Path:   /
+ * Text Domain: jivochat
  */
 
 
 if (!defined('ABSPATH')) die("go away!");
 
-load_plugin_textdomain('jivosite', false, PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
-$lang = get_bloginfo("language");
+load_plugin_textdomain('jivochat', false, PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
 
 $siteUrl = get_site_url();
 $paths = explode('.', $siteUrl);
 $domain = end($paths);
 $domain = str_replace('/', '', $domain);
 
-$jivo_addr = 'https://www.jivochat.com';
-$priceList = 104;
-
-switch ($domain) {
-    case 'br':
-        $priceList = 114;
-        break;
-
-    case 'fr':
-    case 'nl':
-    case 'de':
-        $priceList = 121;
-        break;
-
-    case 'ng':
-        $priceList = 25;
-        break;
-
-    default:
-        if ($lang=="ru-RU") {
-            $jivo_addr = 'http://www.jivosite.ru';
-            $priceList = 1105;
-        }
+if (get_bloginfo("language") == "ru_RU") {
+    $jivo_addr = 'https://www.jivo.ru';
+} else {
+    $jivo_addr = 'https://www.jivochat.com';
 }
-define ("JIVO_PRICELIST", $priceList);
 
-define ("JIVO_LANG", substr($lang,0,2));
+$jivositeUrl = 'https://api.jivosite.com';
+if (!extension_loaded('openssl')) {
+    str_replace('https:','http:', $jivositeUrl);
+}
 
-define("JIVOSITE_URL","https://api.jivosite.com");
-define("JIVOSITE_WIDGET_URL","code.jivosite.com");
-define("JIVO_URL",$jivo_addr);
-define("JIVO_INTEGRATION_URL",JIVOSITE_URL."/web/integration");
-define("JIVO_PLUGIN_URL",plugin_dir_url(__FILE__));
-define("JIVO_IMG_URL",plugin_dir_url(__FILE__)."/img/");
-// //register hooks for plugin
-register_activation_hook(__FILE__, 'jivositeInstall');
-register_deactivation_hook(__FILE__, 'jivositeDelete');
+define("DOMAIN", $domain);
+define("JIVOSITE_URL", $jivositeUrl);
+define("JIVOSITE_WIDGET_URL", "//code.jivosite.com/widget/");
+define("JIVO_URL", $jivo_addr);
+define("JIVO_LANGUAGES_URL", JIVOSITE_URL."/web/integration/languages");
+define("JIVO_INTEGRATION_URL", JIVOSITE_URL."/web/integration");
+define("JIVO_PLUGIN_URL", plugin_dir_url(__FILE__));
+define("JIVO_IMG_URL", plugin_dir_url(__FILE__)."/img/");
 
 //add plugin to options menu
 function catalog_admin_menu(){
-    load_plugin_textdomain('jivosite', false, PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
-    add_menu_page(__('JivoChat','jivosite'), __('JivoChat','jivosite'), 'manage_options', basename(__FILE__), 'jivositePreferences',JIVO_IMG_URL."icon.png");
+    load_plugin_textdomain('jivochat', false, PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
+    add_menu_page(__('JivoChat','jivochat'), __('JivoChat','jivochat'), 'manage_options', basename(__FILE__), 'jivositePreferences', JIVO_IMG_URL."icon.png");
 }
 add_action('admin_menu', 'catalog_admin_menu');
-
-function jivosite_options_validate($args){
-    return $args;
-}
 
 /*
  * Register the settings
  */
 add_action('admin_init', 'jivosite_register_settings');
 function jivosite_register_settings(){
-    register_setting('jivosite_token', 'jivosite_token', 'jivosite_options_validate');
-    register_setting('jivosite_widget_id', 'jivosite_widget_id', 'jivosite_options_validate');
+    register_setting('jivosite_token', 'jivosite_token');
+    register_setting('jivosite_widget_id', 'jivosite_widget_id');
+    register_setting('jivosite_widget_enabled', 'jivosite_widget_enabled');
+    register_setting('jivosite_lang_code', 'jivosite_lang_code');
 }
-
 
 add_action('wp_footer', 'jivositeAppend', 100000);
 
-function jivositeInstall(){
-    return jivosite::getInstance()->install();
-}
-
-function jivositeDelete(){
-    return jivosite::getInstance()->delete();
-}
-
-function jivositeAppend(){
+function jivositeAppend() {
     echo jivosite::getInstance()->append(
         jivosite::getInstance()->getId()
     );
 }
 
-function jivositePreferences(){
-    if(isset($_POST["widget_id"]))
-        jivosite::getInstance()->save();
-
-    load_plugin_textdomain('jivosite', false, PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
-
-    wp_register_style('jivosite_style', plugins_url('jivosite.css', __FILE__));
-    wp_enqueue_style('jivosite_style');
-
+function jivositePreferences() {
+    load_plugin_textdomain('jivochat', false, PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
     echo jivosite::getInstance()->render();
 }
 
 class jivosite {
 
-    protected static $instance, $db, $table, $lang;
+    protected static $instance;
 
-    private function __construct(){
-        $this->token = get_option( 'jivosite_token');
-        $this->widget_id = get_option( 'jivosite_widget_id');
+    private function __construct()
+    {
+        $this->transportEnabled = $this->isTransportEnabled();
+        $this->token = get_option('jivosite_token');
+        $this->widget_id = get_option('jivosite_widget_id');
+        $this->widget_enabled = get_option('jivosite_widget_enabled');
+        $this->lang_code = get_option('jivosite_lang_code');
     }
+
     private function __clone()    {}
     private function __wakeup()   {}
 
+    private $transportEnabled;
     private $widget_id = '';
     private $token = '';
+    private $widget_enabled = false;
+    private $lang_code = '';
 
     public static function getInstance() {
-
         if ( is_null(self::$instance) ) {
             self::$instance = new jivosite();
         }
-        self::$lang     = "en";
-        if(isset($_GET["lang"])){
-            switch ($_GET["lang"]) {
-                case 'ru':  self::$lang     = "ru"; break;
-                default:    self::$lang     = "en"; break;
-            }
-        }
+
         return self::$instance;
     }
 
-    public function setID($id){
-        $this->widget_id = $id;
-    }
-
-    public function setToken($token){
-        $this->token = $token;
-    }
-
-    /**
-     * Install
-     */
-    public function install() {
-
-        if (!$this->widget_id) {
-            $default_widget_id ='';
-            if (file_exists(realpath(dirname(__FILE__))."/id") ){
-                $default_widget_id = file_get_contents(realpath(dirname(__FILE__))."/id");
-            }
-        }
-        $this->widget_id = $default_widget_id;
-        $this->save();
-    }
-
     public function catchPost(){
-        if(isset($_GET['mode'])&&$_GET['mode']=='reset'){
-            $this->widget_id = '';
-            $this->token = '';
-            $this->save();
-        }
-        if(isset($_POST['widget_id'])){
-            $this->widget_id = $_POST['widget_id'];
-            $this->save();
-        }elseif(isset($_POST['email'])&&isset($_POST['userPassword'])){
+        if (!empty($_POST['email']) && !empty($_POST['userPassword']) && !empty($_POST['languageList'])) {
             // получаем данные для запроса
-            $query = $_POST;
-            $query['siteUrl'] = get_site_url();
-            $query['partnerId'] = "wordpress";
-            $query['pricelist_id'] = JIVO_PRICELIST;
+            $query['body']['partnerId'] = "wordpress";
+            $query['body']['email'] = $_POST['email'];
+            $query['body']['userPassword'] = $_POST['userPassword'];
+            $query['body']['userDisplayName'] = $_POST['userDisplayName'];
+            $query['body']['lang'] = $_POST['languageList'];
+            $query['body']['siteUrl'] = get_site_url();
             $authToken = md5(time().get_site_url());
-            $query['authToken'] = $authToken;
-            if(!$query['agent_id']){
-                $query['agent_id'] = 0;
-            }
-            $query['lang'] = JIVO_LANG;
-            $content = http_build_query($query);
+            $query['body']['authToken'] = $authToken;
 
-            if(ini_get('allow_url_fopen')){
-                $useCurl = false;
-            }elseif(!extension_loaded('curl')) {
-                if (!dl('curl.so')) {
-                    $useCurl = false;
+            $response = $this->getIntegrationInstallResponse($query);
+
+            if ($response) {
+                if(strstr($response,'Error')){
+                    return ["error" => $response];
                 } else {
-                    $useCurl = true;
+                    $this->updateJivoOption('widget_id', $response);
+                    $this->updateJivoOption('token', $authToken);
+                    $this->updateJivoOption('widget_enabled', true);
+                    $this->updateJivoOption('lang_code', $query['body']['lang']);
+                    return true;
                 }
-            } else {
-                $useCurl = true;
             }
-            // отправляем запрос
-            try{
-                $path = JIVO_INTEGRATION_URL."/install";
-                if(!extension_loaded('openssl')){
-                    $path = str_replace('https:','http:',$path);
-                }
-                if($useCurl){
-                    if ( $curl = curl_init() ) {
-                        curl_setopt($curl, CURLOPT_URL, $path);
-                        curl_setopt($curl, CURLOPT_RETURNTRANSFER,true);
-                        curl_setopt($curl, CURLOPT_POST, true);
-                        curl_setopt($curl, CURLOPT_POSTFIELDS, $content);
-                        $responce = curl_exec($curl);
-                        curl_close($curl);
-                    }
+        } elseif (!empty($_POST['email']) && !empty($_POST['userPassword']) && empty($_POST['languageList'])) {
+            $query['body']['partnerId'] = "wordpress";
+            $query['body']['email'] = $_POST['email'];
+            $query['body']['userPassword'] = $_POST['userPassword'];
+            $query['body']['userDisplayName'] = 'userDisplayName';
+            $query['body']['siteUrl'] = get_site_url();
+
+            $response = $this->getIntegrationInstallResponse($query);
+
+            if ($response) {
+                if(strstr($response,'Error')){
+                    return ["error" => $response, "login" => true,];
                 } else {
-                    $responce = file_get_contents(
-                        $path,
-                        false,
-                        stream_context_create(
-                            array(
-                                'http' => array(
-                                    'method' => 'POST',
-                                    'header' => 'Content-Type: application/x-www-form-urlencoded',
-                                    'content' => $content
-                                )
-                            )
-                        )
-                    );
+                    $this->updateJivoOption('widget_id', $response);
+                    $this->updateJivoOption('widget_enabled', true);
+                    return true;
                 }
-                if ($responce) {
-                    if(strstr($responce,'Error')){
-                        return array("error"=>$responce);
-                    } else {
-                        $this->widget_id = $responce;
-                        $this->token = $authToken;
-                        $this->save();
-                        return true;
-                    }
-                }
-            } catch (Exception $e) {
-                _e("Connection error",'jivosite');
             }
+        } elseif (!empty($_POST['jivosite_widget_switcher']) && $_POST['jivosite_widget_switcher'] == 'disable') {
+            $this->updateJivoOption('widget_enabled', false);
+        } elseif (!empty($_POST['jivosite_widget_switcher']) && $_POST['jivosite_widget_switcher'] == 'enable') {
+            $this->updateJivoOption('widget_enabled', true);
         }
-
     }
-
-    /**
-     * delete plugin
-     */
-    public function delete(){
-
-    }
-
 
     public function getId(){
         return $this->widget_id;
@@ -258,42 +159,177 @@ class jivosite {
      * render admin page
      */
     public function render(){
-        $result = $this->catchPost();
-        $error = '';
-        $widget_id = $this->widget_id;
-        if (is_array($result)&&isset($result['error'])) {
-            $error = $result['error'];
-        }
+        if ($this->transportEnabled) {
+            try {
+                if (!$this->widget_id) {
+                    $languageList = $this->getLanguageList();
+                }
 
-        if (ini_get('allow_url_fopen')) {
-            $requirementsOk = true;
-        } elseif(!extension_loaded('curl')) {
-            if (!dl('curl.so')) {
-                $requirementsOk = false;
-            } else {
-                $requirementsOk = true;
+                $result = $this->catchPost();
+                if ($result === true) {
+                    $post_install = true;
+                }
+
+                if (!empty($result['login'])) {
+                    $login = true;
+                }
+
+                $error = '';
+                if (is_array($result) && isset($result['error'])) {
+                    $error = $result['error'];
+                }
+
+                require_once "templates/page.php";
+            } catch (\Exception $e) {
+                require_once "templates/error.php";
             }
         } else {
-            $requirementsOk = true;
-        }
-
-        if ($requirementsOk) {
-            require_once "templates/page.php";
-        }else{
             require_once "templates/error.php";
         }
     }
 
     public function append($widget_id = false){
-        if($widget_id)
+        if ($widget_id)
             require_once "templates/script.php";
     }
 
-    public function save(){
-        do_settings_sections( __FILE__ );
+    private function isTransportEnabled()
+    {
+        if (!extension_loaded('curl') && !ini_get('allow_url_fopen')) {
+            return false;
+        }
 
-        update_option('jivosite_widget_id',$this->widget_id);
-        update_option('jivosite_token',$this->token);
+        return true;
     }
 
+    private function getIntegrationInstallResponse($query)
+    {
+        if (extension_loaded('curl')) {
+            return wp_remote_post(JIVO_INTEGRATION_URL.'/install', $query)['body'];
+        }
+
+        if (ini_get('allow_url_fopen')) {
+            foreach ($query['body'] as $key => $value){
+                $content[$key] = $value;
+            }
+
+            return file_get_contents(
+                JIVO_INTEGRATION_URL.'/install',
+                false,
+                stream_context_create(
+                    [
+                        'http' => [
+                            'method' => 'POST',
+                            'header' => 'Content-Type: application/x-www-form-urlencoded',
+                            'content' => http_build_query($content),
+                        ],
+                    ]
+                )
+            );
+        }
+
+        return null;
+    }
+
+    private function updateJivoOption($optionName, $optionValue)
+    {
+        if (current_user_can('manage_options')) {
+            update_option('jivosite_'.$optionName, $optionValue);
+        }
+    }
+
+    private function getLanguageList()
+    {
+        $languageList = $this->fetchSupportedLanguages();
+
+        $suggestedLanguage = $this->getSuggestedLanguage(DOMAIN, $languageList);
+
+        if ($suggestedLanguage) {
+            $languageList = $this->getReorderedLanguageList(
+                $suggestedLanguage,
+                $languageList
+            );
+        }
+
+        return json_encode($languageList);
+    }
+
+    private function fetchSupportedLanguages()
+    {
+        if (extension_loaded('curl')) {
+            return json_decode(wp_remote_get(JIVO_LANGUAGES_URL)['body'], true);
+        }
+
+        if (ini_get('allow_url_fopen')) {
+            return json_decode(file_get_contents(JIVO_LANGUAGES_URL), true);
+        }
+
+        return null;
+    }
+
+    private function getSuggestedLanguage($domain, $languageList)
+    {
+        $suggestedLanguage = null;
+
+        $suggestedLanguage = $this->getSuggestedLanguageByDomain($domain, $languageList);
+
+        if (! $suggestedLanguage) {
+            $suggestedLanguage = $this->getSuggestedLanguageByLocale(
+                str_replace('-', '_', get_bloginfo("language")),
+                $languageList
+            );
+        }
+
+        return $suggestedLanguage;
+    }
+
+    private function getSuggestedLanguageByDomain($domain, $languageList)
+    {
+        $suggestedLanguage = null;
+
+        foreach ($languageList as $language) {
+            if (in_array($domain, $language['domains'])) {
+                $suggestedLanguage = $language;
+                break;
+            }
+        }
+
+        return $suggestedLanguage;
+    }
+
+    private function getSuggestedLanguageByLocale($locale, $languageList)
+    {
+        $suggestedLanguage = null;
+
+        foreach ($languageList as $language) {
+            if ($language['name'] == 'Spanish (General)') {
+                $codes = explode(',', $language['code']);
+                foreach ($codes as $code) {
+                    if (strpos($locale, $code) !== false) {
+                        $language['code'] = $locale;
+                        $suggestedLanguage = $language;
+                        break;
+                    }
+                }
+            } else {
+                if (strpos($locale, $language['code']) !== false) {
+                    $suggestedLanguage = $language;
+                }
+            }
+            if ($suggestedLanguage) {
+                break;
+            }
+        }
+
+        return $suggestedLanguage;
+    }
+
+    private function getReorderedLanguageList($suggestedLanguage, $languageList)
+    {
+        $suggestedLanguageIndex = array_search($suggestedLanguage, $languageList);
+        array_splice($languageList, $suggestedLanguageIndex, 1);
+        array_unshift($languageList, $suggestedLanguage);
+
+        return $languageList;
+    }
 }

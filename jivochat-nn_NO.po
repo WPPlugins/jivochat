@@ -1,0 +1,189 @@
+# Copyright (C) 2020 JivoChat
+# This file is distributed under the same license as the JivoChat plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: JivoChat 1.3.5\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/JivoChat\n"
+"Language: nn_NO\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2020-06-11T19:06:11+03:00\n"
+"PO-Revision-Date: 2020-06-23 15:28+0300\n"
+"X-Generator: Poedit 2.3.1\n"
+"X-Domain: jivochat\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+
+#. Plugin Name of the plugin
+#. Author of the plugin
+#: jivosite.php:44
+msgid "JivoChat"
+msgstr "JivoChat"
+
+#. Plugin URI of the plugin
+msgid "https://jivochat.com/"
+msgstr "https://jivochat.com/"
+
+#. Description of the plugin
+msgid "Omnichannel Live Chat and Help Desk plugin, optimized for Wordpress. Free, fast, easy to install and to use. Turn your visitors into happy customers!"
+msgstr "Omnichannel Live Chat og Help Desk-plugin, optimalisert for Wordpress. Gratis, raskt, enkelt å installere og bruke."
+
+#. Author URI of the plugin
+#: templates/post_install.php:24 templates/post_install.php:35
+#: templates/post_install.php:36 templates/switch_off.php:10
+#: templates/switch_off.php:11 templates/switch_on.php:10
+#: templates/switch_on.php:11
+msgid "www.jivochat.com"
+msgstr "www.jivochat.com"
+
+#: templates/login.php:14
+msgid "Your Jivo E-mail Address"
+msgstr "Din Jivo e-postadresse"
+
+#: templates/login.php:24
+msgid "Please enter the e-mail address you use for login."
+msgstr "Vennligst skriv inn e-postadressen du bruker for innlogging."
+
+#: templates/login.php:34 templates/signup.php:34
+msgid "Password"
+msgstr "Passord"
+
+#: templates/login.php:44
+msgid "Please enter the password for your JivoChat account."
+msgstr "Vennligst tast inn passordet for JivoChat-kontoen din."
+
+#: templates/login.php:54
+msgid "Login"
+msgstr "Logg Inn"
+
+#: templates/login.php:60
+msgid "Forgot your password? You can reset it <a class=\"jivo-redirect\" href=\"https://app.jivosite.com/password/reset?utm_source=wordpress\" target=\"_blank\">here</a>"
+msgstr "Glemt passordet? Du kan tilbakestille det <a class=\"jivo-redirect\" href=\"https://app.jivosite.com/password/reset?utm_source=wordpress\" target=\"_blank\">her</a>"
+
+#: templates/login.php:68
+msgid "You don't have a Jivo account? <span id=\"signup_link\" class=\"jivo-redirect\">Sign up</span>"
+msgstr "Har du ikke en Jivo-konto? <span id=\"signup_link\" class=\"jivo-redirect\">Melde deg på</span>"
+
+#: templates/page.php:20 templates/page.php:35 templates/page.php:49
+#: templates/page.php:63
+msgid "jivochat_logo.svg"
+msgstr "jivochat_logo.svg"
+
+#: templates/post_install.php:4
+msgid "Congratulations, you have successfully installed JivoChat widget to your website!"
+msgstr "Gratulerer, du har installert JivoChat-widgeten på nettstedet ditt!"
+
+#: templates/post_install.php:9
+msgid "You are now able to see live chat widget on your webiste. Now you can customize & configure your JivoChat widget. Click the button below to go to web app and start testing it!"
+msgstr "Du kan nå se live chat-widget på din webiste. Nå kan du tilpasse og konfigurere JivoChat-widgeten. Klikk på knappen nedenfor for å gå til webapp og begynne å teste den!"
+
+#: templates/post_install.php:14
+msgid "Go to Web Application"
+msgstr "Gå til webapplikasjon"
+
+#: templates/post_install.php:19
+msgid "You can either use our web app, our desktop apps for Windows, macOS, or mobile apps for iOS and Android. We recommend using desktop and mobile apps simultaneously."
+msgstr "Du kan enten bruke vår webapp, våre desktop-apper for Windows, macOS eller mobilapper for iOS og Android. Vi anbefaler å bruke stasjonære og mobile apper samtidig."
+
+#: templates/post_install.php:24
+msgid "Install Apps"
+msgstr "Installer apper"
+
+#: templates/post_install.php:29 templates/switch_off.php:4
+#: templates/switch_on.php:4
+msgid "Have questions? Don't worry, we offer 24/7 live support!"
+msgstr "Har du spørsmål? Ikke bekymre deg, vi tilbyr 24/7 live support!"
+
+#: templates/post_install.php:30 templates/switch_off.php:5
+#: templates/switch_on.php:5
+msgid "Ask us anything and we will help you onboarding."
+msgstr "Spør oss hva som helst, så hjelper vi deg ombord."
+
+#: templates/post_install.php:35 templates/switch_off.php:10
+#: templates/switch_on.php:10
+msgid "Live Chat with Us"
+msgstr "Live chat med oss"
+
+#: templates/post_install.php:36 templates/switch_off.php:11
+#: templates/switch_on.php:11
+msgid "Knowledge Base"
+msgstr "Kunnskapsbase"
+
+#: templates/signup.php:7
+msgid "Create a JivoChat account"
+msgstr "Opprett en JivoChat-konto"
+
+#: templates/signup.php:8
+msgid "to connect with your website"
+msgstr "for å koble til nettstedet ditt"
+
+#: templates/signup.php:14
+msgid "Your Business E-mail Address"
+msgstr "Din virksomhets e-postadresse"
+
+#: templates/signup.php:24
+msgid "Please specify the email you will use to login to the agent’s app and admin panel."
+msgstr "Vennligst spesifiser e-postmeldingen du vil bruke for å logge inn på agentens app og administrasjonspanel."
+
+#: templates/signup.php:44
+msgid "Please create a new JivoChat account password. Password is least 6 characters long, contains at least one digit and uppercase letter."
+msgstr "Opprett et nytt JivoChat-kontopassord. Passordet er minst 6 tegn langt, inneholder minst ett siffer og store bokstaver."
+
+#: templates/signup.php:54
+msgid "Agent Name"
+msgstr "Agentnavn"
+
+#: templates/signup.php:64
+msgid "The agent name that will be displayed to website visitors in the JivoChat chat window."
+msgstr "Agentnavnet som vil vises for besøkende på nettstedet i chat-vinduet JivoChat."
+
+#: templates/signup.php:74
+msgid "Widget Language"
+msgstr "Widget-språk"
+
+#: templates/signup.php:85
+msgid "You can choose a language to have it in your JivoChat widget on your website. Suggested language for your JivoChat widget is: <b id=\"suggested_language\"></b><div>If you want to change it, please select an alternative at dropdown list.</div>"
+msgstr "Du kan velge et språk for å ha det i JivoChat-widgeten på nettstedet ditt. Foreslått språk for JivoChat-widgeten er: <b id=\"suggested_language\"></b><div>Hvis du vil endre den, kan du velge et alternativ på rullegardinlisten.</div>"
+
+#: templates/signup.php:95
+msgid "Sign Up"
+msgstr "Melde deg på"
+
+#: templates/signup.php:101
+msgid "By creating an account you agree to <a class=\"jivo-caption\" href=\"https://www.jivochat.com/terms?utm_source=wordpress\" target=\"_blank\">Terms and Conditions</a> and <a class=\"jivo-caption\" href=\"https://www.jivochat.com/privacy-notice?utm_source=wordpress\" target=\"_blank\">Privacy Policy</a>"
+msgstr "Ved å opprette en konto godtar du <a class=\"jivo-caption\" href=\"https://www.jivochat.com/terms?utm_source=wordpress\" target=\"_blank\">Vilkår og betingelser</a> og <a class=\"jivo-caption\" href=\"https://www.jivochat.com/privacy-notice?utm_source=wordpress\" target=\"_blank\">personvernregler</a>"
+
+#: templates/signup.php:109
+msgid "Already have an account? <span id=\"login_link\" class=\"jivo-redirect\">Log in</span>"
+msgstr "Har du allerede en konto? <span id=\"login_link\" class=\"jivo-redirect\">Logg inn</span>"
+
+#: templates/switch_off.php:16
+msgid "If you would like to temporarily hide the JivoChat widget"
+msgstr "Hvis du ønsker å skjule JivoChat-widgeten midlertidig"
+
+#: templates/switch_off.php:17
+msgid "from your website you can use the button below."
+msgstr "fra nettstedet ditt kan du bruke knappen nedenfor."
+
+#: templates/switch_off.php:24
+msgid "Hide JivoChat Widget"
+msgstr "Skjul JivoChat-widget"
+
+#: templates/switch_on.php:16
+msgid "Your JivoChat widget is currently hidden, you are missing clients!"
+msgstr "Din JivoChat widget er for øyeblikket skjult, du mangler klienter!"
+
+#: templates/switch_on.php:17
+msgid "Click the button below to show your JivoChat widget."
+msgstr "Klikk på knappen nedenfor for å vise JivoChat-widgeten."
+
+#: templates/switch_on.php:24
+msgid "Show JivoChat Widget"
+msgstr "Vis JivoChat-widget"
+
+msgid "Login to your JivoChat account"
+msgstr "Skriv inn JivoChat-kontoen din for å koble"
+
+msgid "to connect it to your store"
+msgstr "deg til nettstedet ditt"
