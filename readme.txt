@@ -4,7 +4,7 @@ Donate link: http://jivochat.com/
 Tags: сhat plugin, free live chat, wordpress live chat, live chat plugin, WordPress chat, jivochat, jivo, chat, livechat, chat for website, chat online, chat software, click desk, clickdesk, contact plugin, contact us, customer support, free chat, IM Chat, live chat, live chat services, live chat software, live chatting, live help, live support, live web chat, livechat, online chat, online support, php live chat, snapengage, support software, wordpress chat, wordpress live chat, wordpress live chat plugin, живосайт, живой сайт, дживосайт, jivosite, zendesk, zopim, zopim live chat, zendesk chat, tawk, tawkto, tawk.to, chatra, чатра, pure chat, pureсhat, smartsupp, smart supp, happyfox, happy fox, siteheart, site heart, chatnox, liveagent, live agent, slack, subiz, casengo, chatpirate, tagove, wp live chat support, wise chat, wisechat, wise, chatbro, chat bro, iflychat, tidio, flyzoo, yith, livetex, webisonline, redhelper, red helper, mylivechat, my live chat, live chat inc, livechatinc, olark, userlike, user like, zoho, zoho chat, livezilla, intercom, chatrify, onicon, callbackhunter, callback, callback widget, venyoo, comagic, talk-me, talkme, NetroxSC, boldchat, velaro, bitrix24, bitrix
 Requires at least: 3.0.1
 Tested up to: 5.4.2
-Stable tag: 1.3.5.1
+Stable tag: 1.3.5.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,7 +75,7 @@ Try us for 14 days, you won't regret it. Our support is 24/7 and the most helpfu
 
 == Help ==
 
-We have 24/7 live support! In case you need instructions, you can visit our [knowledge base](https://www.jivochat.com/help/installation/how-to-install-jivochat-live-chat-on-wordpress.html?utm_source=wordpress). You can ask your questions to our support at our knowledge base via JivoChat Live Chat widget.
+We have 24/7 live support! In case you need instructions, you can visit our [knowledge base](https://www.jivochat.com/help/installation/how-to-install-on-wordpress.html?utm_source=wordpress). You can ask your questions to our support at our knowledge base via JivoChat Live Chat widget.
 
 = Supported languages =
 
@@ -112,7 +112,7 @@ We have 24/7 live support! In case you need instructions, you can visit our [kno
 * Create a new JivoChat account, or use your existing one
 * Download and install the agent app on your computer or mobile, or use our browser-based app
 
-In case you need instructions, you can visit our [knowledge base](https://www.jivochat.com/help/installation/how-to-install-jivochat-live-chat-on-wordpress.html?utm_source=wordpress). You can ask your questions to our support at our knowledge base via JivoChat Live Chat widget.
+In case you need instructions, you can visit our [knowledge base](https://www.jivochat.com/help/installation/how-to-install-on-wordpress.html?utm_source=wordpress). You can ask your questions to our support at our knowledge base via JivoChat Live Chat widget.
 
 == Frequently Asked Questions ==
 

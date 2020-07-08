@@ -9,10 +9,8 @@
     <?php require 'login.php'?>
 <?php } elseif (get_option('jivosite_widget_id') && !empty($post_install)) { ?>
     <?php require 'post_install.php' ?>
-<?php } elseif (get_option('jivosite_widget_id') && get_option('jivosite_widget_enabled')) { ?>
-    <?php require 'switch_off.php'?>
-<?php } elseif (get_option('jivosite_widget_id') && !get_option('jivosite_widget_enabled')) { ?>
-    <?php require 'switch_on.php'?>
+<?php } elseif (get_option('jivosite_widget_id') && empty($post_install)) { ?>
+    <?php require 'reset.php'?>
 <?php } ?>
 
 <script type="text/javascript">
@@ -26,11 +24,8 @@
             $('#login_form').submit(function () {
                 $('#login_button').attr('disabled', true);
             });
-            $('#switch_on_form').submit(function () {
-                $('#switch_on_button').attr('disabled', true);
-            });
-            $('#switch_off_form').submit(function () {
-                $('#switch_off_button').attr('disabled', true);
+            $('#reset_form').submit(function () {
+                $('#reset_button').attr('disabled', true);
             });
 
             $('#login_link').click(

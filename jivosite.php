@@ -5,9 +5,10 @@
  * Author URI: www.jivochat.com
  * Plugin URI: https://jivochat.com/
  * Description: Omnichannel Live Chat and Help Desk plugin, optimized for Wordpress. Free, fast, easy to install and to use. Turn your visitors into happy customers!
- * Version: 1.3.5.1
+ * Version: 1.3.5.2
  *
  * Text Domain: jivochat
+ * Domain Path: /languages/
  */
 
 
@@ -39,36 +40,43 @@ define("JIVO_LANGUAGES_URL", JIVOSITE_URL."/web/integration/languages");
 define("JIVO_INTEGRATION_URL", JIVOSITE_URL."/web/integration");
 define("JIVO_PLUGIN_URL", plugin_dir_url(__FILE__));
 define("JIVO_IMG_URL", plugin_dir_url(__FILE__)."/img/");
-
-//add plugin to options menu
-function catalog_admin_menu(){
-    load_plugin_textdomain('jivochat', false, PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
-    add_menu_page(__('JivoChat','jivochat'), __('JivoChat','jivochat'), 'manage_options', basename(__FILE__), 'jivositePreferences', JIVO_IMG_URL."icon.png");
-}
-add_action('admin_menu', 'catalog_admin_menu');
+define("PLUGIN_VERSION", "1.3.5.2");
 
 /*
  * Register the settings
  */
-add_action('admin_init', 'jivosite_register_settings');
 function jivosite_register_settings(){
     register_setting('jivosite_token', 'jivosite_token');
     register_setting('jivosite_widget_id', 'jivosite_widget_id');
-    register_setting('jivosite_widget_enabled', 'jivosite_widget_enabled');
     register_setting('jivosite_lang_code', 'jivosite_lang_code');
+    register_setting('jivosite_plugin_version', 'jivosite_plugin_version');
 }
+//add plugin to options menu
+function catalog_admin_menu(){
+    load_plugin_textdomain('jivochat', false, PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
+    jivosite_register_settings();
+    add_menu_page(__('JivoChat','jivochat'), __('JivoChat','jivochat'), 'manage_options', basename(__FILE__), 'jivositePreferences', JIVO_IMG_URL."icon.png");
+}
+add_action('admin_menu', 'catalog_admin_menu');
 
 add_action('wp_footer', 'jivositeAppend', 100000);
 
 function jivositeAppend() {
     echo jivosite::getInstance()->append(
-        jivosite::getInstance()->getId()
+        get_option('jivosite_widget_id')
     );
 }
 
 function jivositePreferences() {
     load_plugin_textdomain('jivochat', false, PLUGINDIR.'/'.dirname(plugin_basename(__FILE__)));
+    jivositeUpdate();
     echo jivosite::getInstance()->render();
+}
+
+function jivositeUpdate() {
+    if (PLUGIN_VERSION !== get_option('jivosite_plugin_version')) {
+        update_option('jivosite_plugin_version', PLUGIN_VERSION);
+    }
 }
 
 class jivosite {
@@ -78,20 +86,12 @@ class jivosite {
     private function __construct()
     {
         $this->transportEnabled = $this->isTransportEnabled();
-        $this->token = get_option('jivosite_token');
-        $this->widget_id = get_option('jivosite_widget_id');
-        $this->widget_enabled = get_option('jivosite_widget_enabled');
-        $this->lang_code = get_option('jivosite_lang_code');
     }
 
     private function __clone()    {}
     private function __wakeup()   {}
 
     private $transportEnabled;
-    private $widget_id = '';
-    private $token = '';
-    private $widget_enabled = false;
-    private $lang_code = '';
 
     public static function getInstance() {
         if ( is_null(self::$instance) ) {
@@ -121,7 +121,6 @@ class jivosite {
                 } else {
                     $this->updateJivoOption('widget_id', $response);
                     $this->updateJivoOption('token', $authToken);
-                    $this->updateJivoOption('widget_enabled', true);
                     $this->updateJivoOption('lang_code', $query['body']['lang']);
                     return true;
                 }
@@ -140,19 +139,14 @@ class jivosite {
                     return ["error" => $response, "login" => true,];
                 } else {
                     $this->updateJivoOption('widget_id', $response);
-                    $this->updateJivoOption('widget_enabled', true);
                     return true;
                 }
             }
-        } elseif (!empty($_POST['jivosite_widget_switcher']) && $_POST['jivosite_widget_switcher'] == 'disable') {
-            $this->updateJivoOption('widget_enabled', false);
-        } elseif (!empty($_POST['jivosite_widget_switcher']) && $_POST['jivosite_widget_switcher'] == 'enable') {
-            $this->updateJivoOption('widget_enabled', true);
+        } elseif (!empty($_POST['reset']) && $_POST['reset'] == 'reset') {
+            $this->updateJivoOption('widget_id', null);
+            $this->updateJivoOption('token', null);
+            $this->updateJivoOption('lang_code', null);
         }
-    }
-
-    public function getId(){
-        return $this->widget_id;
     }
 
     /**
