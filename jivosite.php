@@ -5,7 +5,7 @@
  * Author URI: www.jivochat.com
  * Plugin URI: https://jivochat.com/
  * Description: Omnichannel Live Chat and Help Desk plugin, optimized for Wordpress. Free, fast, easy to install and to use. Turn your visitors into happy customers!
- * Version: 1.3.5.2
+ * Version: 1.3.5.3
  *
  * Text Domain: jivochat
  * Domain Path: /languages/
@@ -40,7 +40,7 @@ define("JIVO_LANGUAGES_URL", JIVOSITE_URL."/web/integration/languages");
 define("JIVO_INTEGRATION_URL", JIVOSITE_URL."/web/integration");
 define("JIVO_PLUGIN_URL", plugin_dir_url(__FILE__));
 define("JIVO_IMG_URL", plugin_dir_url(__FILE__)."/img/");
-define("PLUGIN_VERSION", "1.3.5.2");
+define("PLUGIN_VERSION", "1.3.5.3");
 
 /*
  * Register the settings
@@ -143,9 +143,9 @@ class jivosite {
                 }
             }
         } elseif (!empty($_POST['reset']) && $_POST['reset'] == 'reset') {
-            $this->updateJivoOption('widget_id', null);
-            $this->updateJivoOption('token', null);
-            $this->updateJivoOption('lang_code', null);
+            $this->updateJivoOption('widget_id', '');
+            $this->updateJivoOption('token', '');
+            $this->updateJivoOption('lang_code', '');
         }
     }
 
