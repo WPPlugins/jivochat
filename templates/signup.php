@@ -100,6 +100,9 @@
                         </div>
                     </div>
                 </div>
+
+                <?php wp_nonce_field('jivo_signup_form', 'jivo-signup-nonce'); ?>
+
                 <div class="form-row">
                     <div class="form-group col jivo-form-first-col">
                         <button id="signup_button" type="submit" class="form-control btn jivoButton"><?php _e('Sign Up','jivochat'); ?></button>

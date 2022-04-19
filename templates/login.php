@@ -62,6 +62,9 @@
                         </div>
                     </div>
                 </div>
+
+                <?php wp_nonce_field('jivo_login_form', 'jivo-login-nonce'); ?>
+
                 <div class="form-row">
                     <div class="form-group col jivo-form-first-col">
                         <button id="login_button" type="submit" class="form-control btn jivoButton"><?php _e('Login','jivochat'); ?></button>

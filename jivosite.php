@@ -5,7 +5,7 @@
  * Author URI: www.jivochat.com
  * Plugin URI: https://jivochat.com/
  * Description: Omnichannel Live Chat and Help Desk plugin, optimized for Wordpress. Free, fast, easy to install and to use. Turn your visitors into happy customers!
- * Version: 1.3.5.3
+ * Version: 1.3.5.4
  *
  * Text Domain: jivochat
  * Domain Path: /languages/
@@ -40,7 +40,7 @@ define("JIVO_LANGUAGES_URL", JIVOSITE_URL."/web/integration/languages");
 define("JIVO_INTEGRATION_URL", JIVOSITE_URL."/web/integration");
 define("JIVO_PLUGIN_URL", plugin_dir_url(__FILE__));
 define("JIVO_IMG_URL", plugin_dir_url(__FILE__)."/img/");
-define("PLUGIN_VERSION", "1.3.5.3");
+define("PLUGIN_VERSION", "1.3.5.4");
 
 /*
  * Register the settings
@@ -103,6 +103,14 @@ class jivosite {
 
     public function catchPost(){
         if (!empty($_POST['email']) && !empty($_POST['userPassword']) && !empty($_POST['languageList'])) {
+            // использование wp_nonce_field против XSS
+            if(
+                ! isset($_POST['jivo-signup-nonce']) ||
+                ! wp_verify_nonce($_POST['jivo-signup-nonce'], 'jivo_signup_form')
+            ) {
+                return ["error" => 'invalid request'];
+            }
+
             // получаем данные для запроса
             $query['body']['partnerId'] = "wordpress";
             $query['body']['email'] = $_POST['email'];
@@ -126,6 +134,15 @@ class jivosite {
                 }
             }
         } elseif (!empty($_POST['email']) && !empty($_POST['userPassword']) && empty($_POST['languageList'])) {
+            // использование wp_nonce_field против XSS
+            if(
+                ! isset($_POST['jivo-login-nonce']) ||
+                ! wp_verify_nonce($_POST['jivo-login-nonce'], 'jivo_login_form')
+            ) {
+                return ["error" => 'invalid request'];
+            }
+
+            // получаем данные для запроса
             $query['body']['partnerId'] = "wordpress";
             $query['body']['email'] = $_POST['email'];
             $query['body']['userPassword'] = $_POST['userPassword'];
