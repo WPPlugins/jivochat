@@ -30,8 +30,8 @@ msgid "Omnichannel Live Chat and Help Desk plugin, optimized for Wordpress. Free
 msgstr "Плагин чата для сайта и для общения с клиентами в социальных сетях, мессенджерах и мобильных приложениях. Оптимизирован специально для Wordpress. Бесплатный, быстрый, простой в установке и использовании. Зарабатывайте больше, не упуская ни одного обращения."
 
 #. Author URI of the plugin
-#: templates/post_install.php:24 templates/post_install.php:35
-#: templates/post_install.php:36 templates/switch_off.php:10
+#: templates/post-install.php:24 templates/post-install.php:35
+#: templates/post-install.php:36 templates/switch_off.php:10
 #: templates/switch_off.php:11 templates/switch_on.php:10
 #: templates/switch_on.php:11
 msgid "www.jivochat.com"
@@ -58,54 +58,54 @@ msgid "Login"
 msgstr "Авторизоваться"
 
 #: templates/login.php:60
-msgid "Forgot your password? You can reset it <a class=\"jivo-redirect\" href=\"https://app.jivosite.com/password/reset?utm_source=wordpress\" target=\"_blank\">here</a>"
-msgstr "Забыли Ваш пароль? Вы можете обновить его <a class=\"jivo-redirect\" href=\"https://app.jivosite.com/password/reset?utm_source=wordpress\" target=\"_blank\">здесь</a>"
+msgid "Forgot your password? You can reset it <a class=\"jivosite-redirect\" href=\"https://app.jivosite.com/password/reset?utm_source=wordpress\" target=\"_blank\">here</a>"
+msgstr "Забыли Ваш пароль? Вы можете обновить его <a class=\"jivosite-redirect\" href=\"https://app.jivosite.com/password/reset?utm_source=wordpress\" target=\"_blank\">здесь</a>"
 
 #: templates/login.php:68
-msgid "You don't have a Jivo account? <span id=\"signup_link\" class=\"jivo-redirect\">Sign up</span>"
-msgstr "У Вас нет аккаунта в Jivo? <span id=\"signup_link\" class=\"jivo-redirect\">Зарегистрироваться</span>"
+msgid "You don't have a Jivo account? <span id=\"signup_link\" class=\"jivosite-redirect\">Sign up</span>"
+msgstr "У Вас нет аккаунта в Jivo? <span id=\"signup_link\" class=\"jivosite-redirect\">Зарегистрироваться</span>"
 
 #: templates/page.php:20 templates/page.php:35 templates/page.php:49
 #: templates/page.php:63
 msgid "jivochat_logo.svg"
 msgstr "jivo_logo.svg"
 
-#: templates/post_install.php:4
+#: templates/post-install.php:4
 msgid "Congratulations, you have successfully installed JivoChat widget to your website!"
 msgstr "Поздравляем, Вы успешно установили виджет Jivo на свой сайт!"
 
-#: templates/post_install.php:9
+#: templates/post-install.php:9
 msgid "You are now able to see live chat widget on your webiste. Now you can customize & configure your JivoChat widget. Click the button below to go to web app and start testing it!"
 msgstr "Теперь Вы можете видеть виджет чата на вашем веб-сайте. Теперь Вы можете настроить свой виджет Jivo. Нажмите кнопку ниже, чтобы перейти к веб-приложению и начать его тестирование!"
 
-#: templates/post_install.php:14
+#: templates/post-install.php:14
 msgid "Go to Web Application"
 msgstr "Перейти в веб-приложение"
 
-#: templates/post_install.php:19
+#: templates/post-install.php:19
 msgid "You can either use our web app, our desktop apps for Windows, macOS, or mobile apps for iOS and Android. We recommend using desktop and mobile apps simultaneously."
 msgstr "Вы можете использовать наше веб-приложение, настольные приложения для Windows, macOS или мобильные приложения для iOS и Android. Мы рекомендуем использовать настольные и мобильные приложения одновременно."
 
-#: templates/post_install.php:24
+#: templates/post-install.php:24
 msgid "Install Apps"
 msgstr "Установить приложения"
 
-#: templates/post_install.php:29 templates/switch_off.php:4
+#: templates/post-install.php:29 templates/switch_off.php:4
 #: templates/switch_on.php:4
 msgid "Have questions? Don't worry, we offer 24/7 live support!"
 msgstr "Есть вопросы? Не волнуйтесь, мы предлагаем круглосуточную поддержку!"
 
-#: templates/post_install.php:30 templates/switch_off.php:5
+#: templates/post-install.php:30 templates/switch_off.php:5
 #: templates/switch_on.php:5
 msgid "Ask us anything and we will help you onboarding."
 msgstr "Обратитесь к нам, и мы поможем Вам с настройками."
 
-#: templates/post_install.php:35 templates/switch_off.php:10
+#: templates/post-install.php:35 templates/switch_off.php:10
 #: templates/switch_on.php:10
 msgid "Live Chat with Us"
 msgstr "Живой чат с нами"
 
-#: templates/post_install.php:36 templates/switch_off.php:11
+#: templates/post-install.php:36 templates/switch_off.php:11
 #: templates/switch_on.php:11
 msgid "Knowledge Base"
 msgstr "База знаний"
@@ -151,12 +151,12 @@ msgid "Sign Up"
 msgstr "Зарегистрироваться"
 
 #: templates/signup.php:101
-msgid "By creating an account you agree to <a class=\"jivo-caption\" href=\"https://www.jivochat.com/terms?utm_source=wordpress\" target=\"_blank\">Terms and Conditions</a> and <a class=\"jivo-caption\" href=\"https://www.jivochat.com/privacy-notice?utm_source=wordpress\" target=\"_blank\">Privacy Policy</a>"
-msgstr "Создавая аккаунт, вы соглашаетесь с <a class=\"jivo-caption\" href=\"https://www.jivo.ru/terms?utm_source=wordpress\" target=\"_blank\">Условиями и положениями</a> и <a class=\"jivo-caption\" href=\"https://www.jivo.ru/files/personal_data_processing_policy.pdf?utm_source=wordpress\" target=\"_blank\">Политикой конфиденциальности.</a>"
+msgid "By creating an account you agree to <a class=\"jivosite-caption\" href=\"https://www.jivochat.com/terms?utm_source=wordpress\" target=\"_blank\">Terms and Conditions</a> and <a class=\"jivosite-caption\" href=\"https://www.jivochat.com/privacy-notice?utm_source=wordpress\" target=\"_blank\">Privacy Policy</a>"
+msgstr "Создавая аккаунт, вы соглашаетесь с <a class=\"jivosite-caption\" href=\"https://www.jivo.ru/terms?utm_source=wordpress\" target=\"_blank\">Условиями и положениями</a> и <a class=\"jivosite-caption\" href=\"https://www.jivo.ru/files/personal_data_processing_policy.pdf?utm_source=wordpress\" target=\"_blank\">Политикой конфиденциальности.</a>"
 
 #: templates/signup.php:109
-msgid "Already have an account? <span id=\"login_link\" class=\"jivo-redirect\">Log in</span>"
-msgstr "Уже есть аккаунт? <span id=\"login_link\" class=\"jivo-redirect\">Авторизоваться</span>"
+msgid "Already have an account? <span id=\"login_link\" class=\"jivosite-redirect\">Log in</span>"
+msgstr "Уже есть аккаунт? <span id=\"login_link\" class=\"jivosite-redirect\">Авторизоваться</span>"
 
 #: templates/switch_off.php:16
 msgid "If you would like to temporarily hide the JivoChat widget"
