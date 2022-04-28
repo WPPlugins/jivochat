@@ -9,7 +9,7 @@
  * Author URI: www.jivochat.com
  * Plugin URI: https://jivochat.com/
  * Description: Omnichannel Live Chat and Help Desk plugin, optimized for WordPress. Free, fast, easy to install and to use. Turn your visitors into happy customers!
- * Version: 1.3.5.5
+ * Version: 1.3.5.6
  *
  * Text Domain: jivochat
  * Domain Path: /languages/
@@ -45,7 +45,7 @@ define( 'JIVOSITE_LANGUAGES_URL', JIVOSITE_API_URL . '/web/integration/languages
 define( 'JIVOSITE_INTEGRATION_URL', JIVOSITE_API_URL . '/web/integration' );
 define( 'JIVOSITE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'JIVOSITE_IMG_URL', plugin_dir_url( __FILE__ ) . '/img/' );
-define( 'JIVOSITE_PLUGIN_VERSION', '1.3.5.5' );
+define( 'JIVOSITE_PLUGIN_VERSION', '1.3.5.6' );
 
 /** Register the settings. */
 function jivosite_register_settings() {
@@ -88,12 +88,10 @@ function jivosite_preferences() {
 	wp_enqueue_style( 'jivosite_base' );
 
 	/** Add js to page */
-	wp_register_script( 'jivosite_jsdelivr', plugins_url( 'scripts/jivosite_jsdelivr.js', __FILE__ ), array(), JIVOSITE_PLUGIN_VERSION, true );
+	wp_register_script( 'jivosite_popper', plugins_url( 'scripts/jivosite_popper.js', __FILE__ ), array(), JIVOSITE_PLUGIN_VERSION, true );
 	wp_register_script( 'jivosite_bootstrap', plugins_url( 'scripts/jivosite_bootstrap.js', __FILE__ ), array(), JIVOSITE_PLUGIN_VERSION, true );
-	wp_register_script( 'jivosite_swfobject', plugins_url( 'scripts/jivosite_swfobject.js', __FILE__ ), array(), JIVOSITE_PLUGIN_VERSION, true );
-	wp_enqueue_script( 'jivosite_jsdelivr' );
+	wp_enqueue_script( 'jivosite_popper' );
 	wp_enqueue_script( 'jivosite_bootstrap' );
-	wp_enqueue_script( 'jivosite_swfobject' );
 
 	/** Add locales to page */
 	load_plugin_textdomain( 'jivochat', false, WP_PLUGIN_DIR . '/' . dirname( plugin_basename( __FILE__ ) ) );

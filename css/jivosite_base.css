@@ -84,7 +84,7 @@ a.jivosite-redirect {
 
 .jivosite-help {
 	position: absolute;
-	top: 2em;
+	top: 1.75em;
 }
 
 .jivosite-big {
@@ -92,7 +92,12 @@ a.jivosite-redirect {
 }
 
 .jivosite-small {
+	min-width: 400px;
 	margin-top: 15vh;
+}
+
+.jivosite-form-margin {
+	margin-bottom: 2vh;
 }
 
 .jivosite-margin {
@@ -103,12 +108,17 @@ a.jivosite-redirect {
 }
 
 .jivosite-question-svg {
-	width: 100%;
-	height: 100%;
+	width: 2em;
+	height: 2em;
 	cursor: help;
 }
 
 .jivosite-logo-svg {
 	width: 80%;
 	height: 80%;
+}
+
+.jivosite-tooltip > .tooltip-inner {
+	background: #00bf54; !important;
+	color: #ffffff; !important;
 }
