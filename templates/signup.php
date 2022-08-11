@@ -9,7 +9,7 @@
 
 <div id="signup_block" class="container jivosite-big" 
 <?php
-if ( ! empty( esc_html( $login ) ) ) {
+if ( isset($login) &&! empty( esc_html( $login ) ) ) {
 	?>
 	style="display: none" <?php } ?>>
 	<div class="row">
@@ -140,7 +140,7 @@ if ( ! empty( esc_html( $login ) ) ) {
 				</div>
 				<div class="row jivosite-form-margin">
 					<div class="col-10 jivosite-center jivosite-form-first-col">
-						<b style="color:red;"><?php echo esc_html( $error ); ?></b>
+						<b style="color:red;"><?php echo esc_html( isset($error) ? $error : 'no_error' ); ?></b>
 					</div>
 					<div class="col-2 jivosite-form-second-col"></div>
 				</div>
