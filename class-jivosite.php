@@ -9,7 +9,7 @@
  * Author URI: www.jivochat.com
  * Plugin URI: https://jivochat.com/
  * Description: Omnichannel Live Chat and Help Desk plugin, optimized for WordPress. Free, fast, easy to install and to use. Turn your visitors into happy customers!
- * Version: 1.3.5.9
+ * Version: 1.3.5.10
  *
  * Text Domain: jivochat
  * Domain Path: /languages/
@@ -45,7 +45,7 @@ define( 'JIVOSITE_LANGUAGES_URL', JIVOSITE_API_URL . '/web/integration/languages
 define( 'JIVOSITE_INTEGRATION_URL', JIVOSITE_API_URL . '/web/integration' );
 define( 'JIVOSITE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'JIVOSITE_IMG_URL', plugin_dir_url( __FILE__ ) . '/img/' );
-define( 'JIVOSITE_PLUGIN_VERSION', '1.3.5.9' );
+define( 'JIVOSITE_PLUGIN_VERSION', '1.3.5.10' );
 
 /** Register the settings. */
 function jivosite_register_settings() {
@@ -182,7 +182,7 @@ class Jivosite {
 			$user_site_domain = esc_url_raw( get_site_url(), null );
 			$user_site_url    = empty( $user_site_domain ) ? 'wordpress.com' : $user_site_domain;
 
-			$query['body']['partnerId']       = 'WordPress';
+			$query['body']['partnerId']       = 'wordpress';
 			$query['body']['email']           = sanitize_email( wp_unslash( $_POST['email'] ) );
 			$query['body']['userPassword']    = sanitize_text_field( wp_unslash( $_POST['userPassword'] ) );
 			$query['body']['userDisplayName'] = isset( $_POST['userDisplayName'] ) ? sanitize_text_field( wp_unslash( $_POST['userDisplayName'] ) ) : 'Agent';
